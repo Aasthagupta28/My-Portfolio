@@ -1,6 +1,5 @@
 import { Heading } from "@once-ui-system/core";
 import styles from "./HeroSection.module.scss";
-import polish from "./LuxuryPolish.module.scss";
 
 const facts = [
   { label: "Current role", value: "Orbantis Technologies · Remote" },
@@ -16,7 +15,7 @@ export const HeroSection = () => {
   const loop = [...ticker, ...ticker];
 
   return (
-    <section className={`${styles.hero} ${polish.hero}`}>
+    <section className={`${styles.hero} luxuryHero`}>
       <div className={styles.inner}>
         <div className={styles.copy}>
           <p className={styles.kicker}>Full Stack Developer · India · Open to opportunities</p>
@@ -38,8 +37,8 @@ export const HeroSection = () => {
           </div>
         </div>
 
-        <div className={`${styles.stage} ${polish.stage}`}>
-          <article className={styles.panel}>
+        <div className={`${styles.stage} luxuryHeroStage`}>
+          <article className={`${styles.panel} luxuryHeroPanel`}>
             <p className={styles.panelEyebrow}>A little about my work</p>
             <dl className={styles.facts}>
               {facts.map((fact) => (
@@ -51,17 +50,17 @@ export const HeroSection = () => {
             </dl>
           </article>
 
-          <article className={styles.accentCard}>
+          <article className={`${styles.accentCard} luxuryHeroAccent`}>
             <p className={styles.accentLabel}>My approach</p>
             <p className={styles.accentValue}>Clear thinking. Considered design. Dependable engineering.</p>
           </article>
         </div>
       </div>
 
-      <div className={styles.marquee} aria-hidden="true">
+      <div className={`${styles.marquee} luxuryHeroMarquee`} aria-hidden="true">
         <div className={styles.track}>
           {loop.map((item, index) => (
-            <span key={`${item}-${index}`} className={styles.tick}>{item}</span>
+            <span key={`${item}-${index}`} className={`${styles.tick} luxuryHeroTick`}>{item}</span>
           ))}
         </div>
       </div>
