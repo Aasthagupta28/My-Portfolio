@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Heading, Text } from "@once-ui-system/core";
 import styles from "./StatsSection.module.scss";
-import polish from "./LuxuryPolish.module.scss";
 
 const stats = [
   { value: "Nearly 4 years", label: "Professional experience" },
@@ -32,9 +31,9 @@ export const StatsSection = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className={`${styles.statsSection} ${polish.stats}`}>
+    <section ref={sectionRef} className={`${styles.statsSection} luxuryStats`}>
       <div className={styles.container}>
-        <div className={`${styles.header} ${isVisible ? styles.visible : ""}`}>
+        <div className={`${styles.header} luxuryStatsHeader ${isVisible ? styles.visible : ""}`}>
           <Heading as="h2" variant="heading-strong-xl" className={styles.title}>
             Experience, with proof.
           </Heading>
@@ -43,15 +42,15 @@ export const StatsSection = () => {
           </Text>
         </div>
 
-        <div className={styles.statsGrid}>
+        <div className={`${styles.statsGrid} luxuryStatsGrid`}>
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className={`${styles.statCard} ${isVisible ? styles.visible : ""}`}
+              className={`${styles.statCard} luxuryStatsCard ${isVisible ? styles.visible : ""}`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className={styles.number}>{stat.value}</div>
-              <Text variant="body-default-m" onBackground="neutral-weak" className={styles.label}>
+              <div className={`${styles.number} luxuryStatsNumber`}>{stat.value}</div>
+              <Text variant="body-default-m" onBackground="neutral-weak" className={`${styles.label} luxuryStatsLabel`}>
                 {stat.label}
               </Text>
             </div>
