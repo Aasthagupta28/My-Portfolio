@@ -21,6 +21,7 @@ import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
 import { Projects } from "@/components/work/Projects";
+import styles from "./case-study.module.scss";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts(["src", "app", "work", "projects"]);
@@ -75,7 +76,7 @@ export default async function Project({
     })) || [];
 
   return (
-    <Column as="section" maxWidth="m" horizontal="center" gap="l">
+    <Column as="section" maxWidth="m" horizontal="center" gap="l" className={styles.caseStudy}>
       <Schema
         as="blogPosting"
         baseURL={baseURL}
@@ -131,6 +132,30 @@ export default async function Project({
       {post.metadata.images.length > 0 && (
         <Media priority aspectRatio="16 / 9" radius="m" alt="image" src={post.metadata.images[0]} />
       )}
+      <section className={styles.projectBlueprint} aria-label="Project system overview">
+        <div className={styles.blueprintHead}>
+          <span>PROJECT BLUEPRINT</span>
+          <span>{post.metadata.context || "PRODUCT ENGINEERING"}</span>
+        </div>
+        <div className={styles.blueprintBody}>
+          <div className={styles.blueprintCore}>
+            <small>THE PRODUCT</small>
+            <strong>{post.metadata.title}</strong>
+            <span>Interfaces · Workflows · Data</span>
+          </div>
+          <div className={styles.blueprintNodes}>
+            {(post.metadata.highlights || []).slice(0, 3).map((item, index) => (
+              <div className={styles.blueprintNode} key={item}>
+                <span>0{index + 1}</span><p>{item}</p><b>↗</b>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className={styles.blueprintFoot}>
+          <span>IMPLEMENTATION STACK</span>
+          <div>{post.metadata.stack.map((tech) => <i key={tech}>{tech}</i>)}</div>
+        </div>
+      </section>
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />
       </Column>
