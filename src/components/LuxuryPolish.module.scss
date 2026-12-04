@@ -1,0 +1,85 @@
+/* Warm, editorial polish for the light-minimal portfolio direction. */
+.hero {
+  padding-top: clamp(4rem, 8vw, 7rem) !important;
+}
+.hero :global(*) {
+  scroll-margin-top: 6rem;
+}
+.hero .stage {
+  isolation: isolate;
+}
+.hero .panel {
+  border-radius: 2px 30px 30px 30px !important;
+  background: #20251f !important;
+  box-shadow: 0 28px 70px rgba(35, 39, 31, .13) !important;
+}
+.hero .accentCard {
+  border-radius: 2px 22px 22px 22px !important;
+  background: #a4a77b !important;
+  color: #20251f !important;
+  box-shadow: 0 18px 45px rgba(89, 96, 61, .17) !important;
+}
+.hero .accentLabel { color: rgba(32,37,31,.68) !important; }
+.hero .accentValue { color: #20251f !important; }
+.hero .title { letter-spacing: -.065em !important; }
+.hero .titleAccent {
+  color: #777d55 !important;
+  -webkit-text-fill-color: #777d55 !important;
+}
+.hero .kicker { color: #777d55 !important; }
+.hero .primary {
+  background: #30392d !important;
+  border: 1px solid #30392d !important;
+  border-radius: 3px 18px 18px 18px !important;
+  box-shadow: 0 8px 18px rgba(48,57,45,.12);
+}
+.hero .primary:hover { background: #20251f !important; }
+.hero .secondary {
+  background: rgba(255,253,248,.7) !important;
+  border-color: #d8d3c5 !important;
+  border-radius: 3px 18px 18px 18px !important;
+}
+.hero .quiet { color: #596044 !important; }
+.hero .marquee {
+  margin-top: clamp(3rem, 6vw, 5rem) !important;
+  background: rgba(255,253,248,.58) !important;
+  border-color: #e6e1d5 !important;
+}
+.hero .tick { color: #666957 !important; }
+.hero .tick::before { background: #a4a77b !important; }
+
+.stats {
+  padding-top: clamp(2.5rem, 5vw, 4rem) !important;
+  padding-bottom: clamp(3rem, 6vw, 5rem) !important;
+}
+.stats .header { margin-bottom: 2.25rem !important; }
+.stats .title { font-size: clamp(1.9rem, 3.4vw, 2.65rem) !important; }
+.stats .statsGrid {
+  background: rgba(255,253,248,.72) !important;
+  border: 1px solid #e6e1d5 !important;
+  border-radius: 3px 24px 24px 24px !important;
+  box-shadow: 0 16px 40px rgba(46,48,38,.045);
+}
+.stats .statCard {
+  min-height: 145px;
+  padding: 1.7rem 1.5rem !important;
+  border-color: #e6e1d5 !important;
+}
+.stats .number {
+  color: #596044 !important;
+  font-size: clamp(1.75rem, 3vw, 2.35rem) !important;
+  letter-spacing: -.055em !important;
+}
+.stats .label { max-width: 13rem; line-height: 1.5 !important; }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 3.5rem !important; }
+}
+@media (max-width: 640px) {
+  .hero .title { font-size: clamp(3rem, 15vw, 4.6rem) !important; }
+  .hero .lead { font-size: 1.15rem !important; }
+  .stats .statCard { min-height: 0; padding: 1.35rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .track { animation: none !important; }
+}

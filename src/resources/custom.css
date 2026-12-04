@@ -426,3 +426,65 @@ img, video {
     background: #fff !important;
   }
 }
+
+/* Editorial luxury direction */
+.luxuryHero { padding-top: clamp(4rem, 8vw, 7rem) !important; }
+.luxuryHero .title { letter-spacing: -.065em !important; }
+.luxuryHero .titleAccent { color: #777d55 !important; -webkit-text-fill-color: #777d55 !important; }
+.luxuryHero .kicker { color: #777d55 !important; }
+.luxuryHeroPanel {
+  border-radius: 2px 30px 30px 30px !important;
+  background: #20251f !important;
+  box-shadow: 0 28px 70px rgba(35,39,31,.13) !important;
+}
+.luxuryHeroAccent {
+  border-radius: 2px 22px 22px 22px !important;
+  background: #a4a77b !important;
+  color: #20251f !important;
+  box-shadow: 0 18px 45px rgba(89,96,61,.17) !important;
+}
+.luxuryHeroAccent .accentLabel { color: rgba(32,37,31,.68) !important; }
+.luxuryHeroAccent .accentValue { color: #20251f !important; }
+.luxuryHero .primary {
+  background: #30392d !important;
+  border: 1px solid #30392d !important;
+  border-radius: 3px 18px 18px 18px !important;
+  box-shadow: 0 8px 18px rgba(48,57,45,.12);
+}
+.luxuryHero .primary:hover { background: #20251f !important; }
+.luxuryHero .secondary {
+  background: rgba(255,253,248,.7) !important;
+  border-color: #d8d3c5 !important;
+  border-radius: 3px 18px 18px 18px !important;
+}
+.luxuryHero .quiet { color: #596044 !important; }
+.luxuryHeroMarquee {
+  margin-top: clamp(3rem, 6vw, 5rem) !important;
+  background: rgba(255,253,248,.58) !important;
+  border-color: #e6e1d5 !important;
+}
+.luxuryHeroTick { color: #666957 !important; }
+.luxuryHeroTick::before { background: #a4a77b !important; }
+
+.luxuryStats {
+  padding-top: clamp(2.5rem, 5vw, 4rem) !important;
+  padding-bottom: clamp(3rem, 6vw, 5rem) !important;
+}
+.luxuryStatsHeader { margin-bottom: 2.25rem !important; }
+.luxuryStatsHeader .title { font-size: clamp(1.9rem, 3.4vw, 2.65rem) !important; }
+.luxuryStatsGrid {
+  background: rgba(255,253,248,.72) !important;
+  border: 1px solid #e6e1d5 !important;
+  border-radius: 3px 24px 24px 24px !important;
+  box-shadow: 0 16px 40px rgba(46,48,38,.045);
+}
+.luxuryStatsCard { min-height: 145px; padding: 1.7rem 1.5rem !important; border-color: #e6e1d5 !important; }
+.luxuryStatsNumber { color: #596044 !important; font-size: clamp(1.75rem, 3vw, 2.35rem) !important; letter-spacing: -.055em !important; }
+.luxuryStatsLabel { max-width: 13rem; line-height: 1.5 !important; }
+@media (max-width: 900px) { .luxuryHero { padding-top: 3.5rem !important; } }
+@media (max-width: 640px) {
+  .luxuryHero .title { font-size: clamp(3rem, 15vw, 4.6rem) !important; }
+  .luxuryHero .lead { font-size: 1.15rem !important; }
+  .luxuryStatsCard { min-height: 0; padding: 1.35rem !important; }
+}
+@media (prefers-reduced-motion: reduce) { .luxuryHero .track { animation: none !important; } }

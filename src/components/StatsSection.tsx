@@ -1,28 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Heading, Text, Column, Row } from "@once-ui-system/core";
+import { Heading, Text } from "@once-ui-system/core";
 import styles from "./StatsSection.module.scss";
 
-const stats: Array<{
-  value: number;
-  suffix: string;
-  label: string;
-  icon: string;
-  staticText?: string;
-}> = [
-  { value: 3, suffix: "+", label: "Years of experience", icon: "YRS" },
-  { value: 9, suffix: "", label: "Products shipped", icon: "PRD" },
-  { value: 2, suffix: "", label: "Product companies", icon: "COS" },
-  { value: 0, suffix: "", label: "Open to roles & freelance", icon: "NOW", staticText: "Now" },
+const stats = [
+  { value: "Nearly 4 years", label: "Professional experience" },
+  { value: "3", label: "Upwork projects completed" },
+  { value: "5.0 / 5.0", label: "Client ratings across projects" },
+  { value: "Both", label: "Full-time & freelance work" },
 ];
 
 export const StatsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [countedStats, setCountedStats] = useState(
-    stats.map((stat) => stat.staticText || `0${stat.suffix}`),
-  );
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const currentRef = sectionRef.current;
@@ -30,80 +21,36 @@ export const StatsSection = () => {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !isVisible) {
-            setIsVisible(true);
-            animateNumbers();
-          }
-        });
+        if (entries.some((entry) => entry.isIntersecting)) setIsVisible(true);
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 },
     );
 
     observer.observe(currentRef);
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-      observer.disconnect();
-    };
-  }, [isVisible]);
-
-  const animateNumbers = () => {
-    stats.forEach((stat, index) => {
-      if (stat.staticText) {
-        setCountedStats((prev) => {
-          const next = [...prev];
-          next[index] = stat.staticText ?? "Now";
-          return next;
-        });
-        return;
-      }
-
-      const numericValue = stat.value;
-      let current = 0;
-      const increment = numericValue / 40;
-      const stepTime = 2000 / 40;
-
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= numericValue) {
-          current = numericValue;
-          clearInterval(timer);
-        }
-
-        setCountedStats((prev) => {
-          const next = [...prev];
-          next[index] = `${Math.floor(current)}${stat.suffix}`;
-          return next;
-        });
-      }, stepTime);
-    });
-  };
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section ref={sectionRef} className={styles.statsSection}>
+    <section ref={sectionRef} className={`${styles.statsSection} luxuryStats`}>
       <div className={styles.container}>
-        <div className={`${styles.header} ${isVisible ? styles.visible : ""}`}>
+        <div className={`${styles.header} luxuryStatsHeader ${isVisible ? styles.visible : ""}`}>
           <Heading as="h2" variant="heading-strong-xl" className={styles.title}>
-            At a glance
+            Experience, with proof.
           </Heading>
           <Text variant="body-default-l" onBackground="neutral-weak" className={styles.subtitle}>
-            Full-stack product work across two companies, from enterprise UI to SaaS platforms.
+            Professional product development, alongside independently delivered client work.
           </Text>
         </div>
 
-        <div className={styles.statsGrid}>
+        <div className={`${styles.statsGrid} luxuryStatsGrid`}>
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className={`${styles.statCard} ${isVisible ? styles.visible : ""}`}
+              className={`${styles.statCard} luxuryStatsCard ${isVisible ? styles.visible : ""}`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className={styles.icon}>{stat.icon}</div>
-              <div className={styles.number}>{countedStats[index]}</div>
-              <Text variant="body-default-m" onBackground="neutral-weak" className={styles.label}>
+              <div className={`${styles.number} luxuryStatsNumber`}>{stat.value}</div>
+              <Text variant="body-default-m" onBackground="neutral-weak" className={`${styles.label} luxuryStatsLabel`}>
                 {stat.label}
               </Text>
             </div>
@@ -113,4 +60,3 @@ export const StatsSection = () => {
     </section>
   );
 };
-

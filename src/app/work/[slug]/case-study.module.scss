@@ -1,0 +1,23 @@
+.caseStudy{width:100%;max-width:1040px!important;padding:clamp(2rem,5vw,4rem) 1.5rem 5rem!important;color:#25291f}
+.caseStudy :global(h1){color:#25291f!important;-webkit-text-fill-color:#25291f!important;letter-spacing:-.06em!important;line-height:1.04!important}
+.caseStudy :global(h2){margin-top:2.5rem;color:#343c30!important;-webkit-text-fill-color:#343c30!important;letter-spacing:-.04em!important}
+.caseStudy :global(p),.caseStudy :global(li){color:#62665b;line-height:1.8}
+.caseStudy :global(a){color:#596447}
+.caseStudy :global(hr){border-color:#dfe0d5}
+.caseStudy :global(code){background:#eeeee6;color:#47513a;padding:.15rem .35rem;border-radius:3px}
+.projectBlueprint{width:100%;margin:1.2rem 0 2.5rem;padding:1.2rem 1.3rem;background:#eeeee6;border:1px solid #dfe0d5;border-radius:2px 22px 22px 22px}
+.blueprintHead,.blueprintFoot{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#858a75;font-size:.6rem;font-weight:700;letter-spacing:.14em}
+.blueprintBody{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);gap:1.3rem;align-items:stretch;padding:1.3rem 0}
+.blueprintCore{display:flex;flex-direction:column;justify-content:center;gap:.55rem;padding:1.2rem;background:#343c30;color:#f7f6f0;border-radius:2px 15px 15px 15px;min-height:150px}
+.blueprintCore small{color:#c2c9ac;font-size:.58rem;letter-spacing:.14em}
+.blueprintCore strong{font-family:Georgia,serif;font-size:clamp(1.25rem,2.5vw,1.9rem);font-weight:400;line-height:1.15}
+.blueprintCore span{color:#d2d6c7;font-size:.7rem}
+.blueprintNodes{display:grid;gap:.5rem}
+.blueprintNode{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:.65rem;padding:.65rem .75rem;background:rgba(255,255,255,.68);border:1px solid #daddcf}
+.blueprintNode span{font-family:Georgia,serif;color:#8b936d;font-size:.9rem}
+.blueprintNode p{margin:0;color:#4f5547;font-size:.78rem;line-height:1.4}
+.blueprintNode b{color:#92997b;font-weight:400}
+.blueprintFoot{align-items:flex-start;padding-top:.85rem;border-top:1px solid #d7d9cb}
+.blueprintFoot>div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.4rem}
+.blueprintFoot i{font-style:normal;font-size:.62rem;letter-spacing:0;padding:.3rem .5rem;border:1px solid #d5d8c9;color:#656c57}
+@media(max-width:640px){.caseStudy{padding:1.5rem 1rem 3.5rem!important}.projectBlueprint{padding:.9rem}.blueprintBody{grid-template-columns:1fr}.blueprintCore{min-height:115px}.blueprintFoot{flex-direction:column}.blueprintFoot>div{justify-content:flex-start}}
