@@ -1,60 +1,46 @@
 import { Heading } from "@once-ui-system/core";
 import styles from "./HeroSection.module.scss";
+import polish from "./LuxuryPolish.module.scss";
 
 const facts = [
-  { label: "Now", value: "Orbantis Technologies · Remote" },
-  { label: "Builds", value: "SaaS, CRM, HRMS, eCommerce" },
+  { label: "Current role", value: "Orbantis Technologies · Remote" },
+  { label: "Product focus", value: "SaaS, CRM, HRMS & eCommerce" },
 ];
 
 const ticker = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Django",
-  "FastAPI",
-  "PostgreSQL",
-  "Tailwind CSS",
-  "Payload CMS",
-  "Angular",
-  "Responsive UI",
-  "SEO-ready markup",
+  "Next.js", "React", "TypeScript", "Django", "FastAPI", "PostgreSQL",
+  "Tailwind CSS", "Payload CMS", "Angular", "REST APIs", "Product UI",
 ];
 
 export const HeroSection = () => {
   const loop = [...ticker, ...ticker];
 
   return (
-    <section className={styles.hero}>
+    <section className={`${styles.hero} ${polish.hero}`}>
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={styles.kicker}>Full Stack Developer · Open to full-time and freelance</p>
+          <p className={styles.kicker}>Full Stack Developer · India · Open to opportunities</p>
           <Heading as="h1" variant="display-strong-l" className={styles.title}>
             Aastha
-            <span className={styles.titleAccent}> Gupta</span>
+            <span className={styles.titleAccent}> Gupta.</span>
           </Heading>
           <p className={styles.lead}>
-            Interfaces with a system behind them. Color, type, spacing, and the API that makes the product work.
+            I build digital products that feel effortless on the surface—and work beautifully underneath.
           </p>
           <p className={styles.body}>
-            I build responsive, SEO-friendly web products with Next.js, React, Django, and PostgreSQL — CRM,
-            HRMS, eCommerce, and enterprise platforms.
+            From thoughtful interfaces to APIs and data workflows, I create reliable web experiences
+            for SaaS, business platforms, and growing teams using React, Next.js, and modern full-stack tools.
           </p>
           <div className={styles.actions}>
-            <a className={styles.primary} href="/work">
-              View projects
-            </a>
-            <a className={styles.secondary} href="/resume">
-              Resume
-            </a>
-            <a className={styles.quiet} href="#contact">
-              Start a project
-            </a>
+            <a className={styles.primary} href="/work">Explore my work <span aria-hidden="true">↗</span></a>
+            <a className={styles.secondary} href="/resume">View resume</a>
+            <a className={styles.quiet} href="#contact">Let’s talk</a>
           </div>
         </div>
 
-        <div className={styles.stage}>
+        <div className={`${styles.stage} ${polish.stage}`}>
           <article className={styles.panel}>
-            <p className={styles.panelEyebrow}>Currently</p>
+            <p className={styles.panelEyebrow}>A little about my work</p>
             <dl className={styles.facts}>
               {facts.map((fact) => (
                 <div key={fact.label} className={styles.fact}>
@@ -66,8 +52,8 @@ export const HeroSection = () => {
           </article>
 
           <article className={styles.accentCard}>
-            <p className={styles.accentLabel}>Stack</p>
-            <p className={styles.accentValue}>Next.js · React · Django · PostgreSQL</p>
+            <p className={styles.accentLabel}>My approach</p>
+            <p className={styles.accentValue}>Clear thinking. Considered design. Dependable engineering.</p>
           </article>
         </div>
       </div>
@@ -75,9 +61,7 @@ export const HeroSection = () => {
       <div className={styles.marquee} aria-hidden="true">
         <div className={styles.track}>
           {loop.map((item, index) => (
-            <span key={`${item}-${index}`} className={styles.tick}>
-              {item}
-            </span>
+            <span key={`${item}-${index}`} className={styles.tick}>{item}</span>
           ))}
         </div>
       </div>
